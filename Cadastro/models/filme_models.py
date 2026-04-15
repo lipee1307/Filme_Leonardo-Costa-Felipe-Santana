@@ -4,11 +4,11 @@ class Filme(db.Model):                   # Define a classe Carro como um modelo 
     __tablename__ = 'filmes'              # Nome da tabela no banco de dados será "carros"
 
     id = db.Column(db.Integer, primary_key=True)          # Coluna "id": número inteiro, chave primária (identificador único)
-    titulo = db.Column(db.String(80), nullable=False)     # Coluna "modelo": texto com limite de 80 caracteres, não pode ser nula
-    genero = db.Column(db.String(80), nullable=False)      # Coluna "marca": texto com limite de 80 caracteres, não pode ser nula
+    titulo = db.Column(db.String(80), nullable=False, index=True)     # Coluna "modelo": texto com limite de 80 caracteres, não pode ser nula
+    genero = db.Column(db.String(80), nullable=False, index=True)      # Coluna "marca": texto com limite de 80 caracteres, não pode ser nula
     duracao = db.Column(db.Integer, nullable=False)           # Coluna "ano": número inteiro, não pode ser nulo
-    lancamento = db.Column(db.Integer, nullable=False)
-    diretor = db.Column(db.String(80), nullable=False)    
+    lancamento = db.Column(db.Integer, nullable=False, index=True)
+    diretor = db.Column(db.String(80), nullable=False, index=True)    
 
     def json(self):                                        # Define o método json() que retorna os dados do carro como dicionário
         return {
